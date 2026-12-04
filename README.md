@@ -29,6 +29,18 @@ npm run preview   # локальный сервер на готовой папк
 
 Поиск и PWA проверяются только после сборки: в `dev`-режиме индекса Pagefind ещё нет.
 
+### Локальная проверка «как на GitHub Pages»
+
+`astro preview` отдаёт `/404` со статусом 200, а GitHub Pages — 404. Чтобы проверить
+поведение один-в-один, есть мини-сервер без зависимостей:
+
+```bash
+npm run build
+node tools/gh-pages-server.mjs   # http://127.0.0.1:4399
+```
+
+Он отдаёт статику из `dist/`, а неизвестные адреса — `404.html` со статусом 404.
+
 ## Структура
 
 ```text
@@ -58,6 +70,19 @@ public/               ← статика как есть: картинки, ик
 
 Пуш в `main` → GitHub Actions собирает сайт и публикует `dist/`.
 Ручной запуск: вкладка **Actions** → **Deploy to GitHub Pages** → **Run workflow**.
+
+### Первый деплой
+
+```bash
+# 1. Создать на GitHub пустой репозиторий с именем denvisss.github.io (без README)
+git remote add origin https://github.com/denvisss/denvisss.github.io.git
+git push -u origin main
+
+# 2. В репозитории: Settings → Pages → Source = GitHub Actions
+# 3. Дождаться зелёного прогона во вкладке Actions
+```
+
+Сайт откроется на https://denvisss.github.io/ через минуту после первого прогона.
 
 Важные детали:
 
