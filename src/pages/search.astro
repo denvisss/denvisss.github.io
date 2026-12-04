@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+<BaseLayout title="Поиск — denvisss" description="Поиск по всем статьям, инструкциям, проектам и модам сайта.">
+  <div class="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:py-20">
+    <header class="text-center">
+      <p class="eyebrow">Pagefind</p>
+      <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Поиск по сайту</h1>
+      <p class="mt-3 text-muted">Статьи, инструкции, проекты и моды — в одном месте.</p>
+    </header>
+
+    <div class="relative mt-10">
+      <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted">
+        <Icon name="search" size={18} />
+      </span>
+      <input
+        id="search-input"
+        type="search"
+        placeholder="Поиск… (нажмите /)"
+        autocomplete="off"
+        autofocus
+        class="w-full rounded-2xl border border-line bg-surface py-3.5 pl-11 pr-4 text-[15px] outline-none transition-colors placeholder:text-muted focus:border-accent"
+      />
+    </div>
+
+    <p id="search-status" class="mt-4 font-mono text-xs text-muted" aria-live="polite"></p>
+    <ul id="search-results" class="mt-2 divide-y divide-line"></ul>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .search-result {
+    display: block;
+    padding: 1rem 0.25rem;
+  }
+  .search-result h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    transition: color 0.15s ease;
+  }
+  .search-result:hover h2 {
+    color: var(--accent);
+  }
+  .search-result .url {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    word-break: break-all;
+  }
+  .search-result .excerpt {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .search-result .excerpt mark {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+</style>
+
+<script>
+  const input = document.getElementById('search-input') as HTMLInputElement;
+  const status = document.getElementById('search-status') as HTMLElement;
+  const list = document.getElementById('search-results') as HTMLElement;
+
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  let pagefind: any = null;
+
+  async function ensurePagefind(): Promise<any> {
+    if (pagefind) return pagefind;
+    const url = '/pagefind/pagefind.js';
+    pagefind = await import(/* @vite-ignore */ url);
+    return pagefind;
+  }
+
+  function renderResults(results: any[]) {
+    list.innerHTML = results
+      .map(
+        (r) => `
+        <li>
+          <a class="search-result" href="${r.url}">
+            <h2>${r.meta?.title ?? r.url}</h2>
+            <div class="url">${r.url}</div>
+            <div class="excerpt">${r.excerpt}</div>
+          </a>
+        </li>`,
+      )
+      .join('');
+  }
+
+  let timer: ReturnType<typeof setTimeout>;
+  const run = async () => {
+    const q = input.value.trim();
+    clearTimeout(timer);
+    if (q.length < 2) {
+      list.innerHTML = '';
+      status.textContent = '';
+      return;
+    }
+    timer = setTimeout(async () => {
+      try {
+        const pf = await ensurePagefind();
+        const search = await pf.search(q);
+        const results = await Promise.all(search.results.slice(0, 15).map((r: any) => r.data()));
+        status.textContent = `${results.length} ${results.length === 1 ? 'результат' : 'результатов'} по «${q}»`;
+        renderResults(results);
+      } catch {
+        status.textContent =
+          'Поиск работает после сборки: npm run build, затем npm run preview. В dev-режиме индекс ещё не создан.';
+        list.innerHTML = '';
+      }
+    }, 180);
+  };
+
+  input.addEventListener('input', run);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== input) {
+      e.preventDefault();
+      input.focus();
+    }
+  });
+
+  const q = new URLSearchParams(location.search).get('q');
+  if (q) {
+    input.value = q;
+    run();
+  }
+</script>

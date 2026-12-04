@@ -1,0 +1,8 @@
+# Единый перевод строки — LF. Иначе на Windows git превращает файлы в CRLF,
+# и каждый коммит показывает перезапись всех строк.
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.png binary
+*.webp binary
+*.woff2 binary

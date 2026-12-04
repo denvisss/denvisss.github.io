@@ -1,0 +1,47 @@
+---
+interface Props {
+  href: string;
+  eyebrow?: string;
+  badge?: string;
+  title: string;
+  description: string;
+  meta?: string[];
+  tags?: string[];
+  cover?: string;
+}
+
+const { href, eyebrow, badge, title, description, meta = [], tags = [], cover } = Astro.props;
+---
+<a href={href} class="card reveal group overflow-hidden">
+  {cover && (
+    <div class="aspect-[16/9] overflow-hidden border-b border-line">
+      <img
+        src={cover}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        class="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+      />
+    </div>
+  )}
+  <div class="p-5">
+    <div class="flex items-center justify-between gap-3">
+      <p class="eyebrow">{eyebrow}</p>
+      {badge && (
+        <span class="rounded-full bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
+          {badge}
+        </span>
+      )}
+    </div>
+    <h3 class="mt-2.5 text-lg font-semibold tracking-tight transition-colors group-hover:text-accent">
+      {title}
+    </h3>
+    <p class="mt-1.5 line-clamp-2 text-sm text-muted">{description}</p>
+    {(meta.length > 0 || tags.length > 0) && (
+      <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[11px] text-muted">
+        {meta.map((m) => <span>{m}</span>)}
+        {tags.map((t) => <span class="chip">#{t}</span>)}
+      </div>
+    )}
+  </div>
+</a>

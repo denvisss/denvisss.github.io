@@ -1,0 +1,70 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+{items.length > 0 && (
+  <nav aria-label="Содержание" class="text-sm">
+    <p class="eyebrow mb-3">Содержание</p>
+    <ul class="space-y-1.5 border-l border-line">
+      {items.map((h) => (
+        <li>
+          <a
+            href={`#${h.slug}`}
+            data-toc-link={`#${h.slug}`}
+            class={`-ml-px block border-l-2 border-transparent py-1 transition-colors ${
+              h.depth === 3 ? 'pl-7 text-muted' : 'pl-4 text-muted'
+            } hover:border-accent hover:text-accent`}
+          >
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style is:global>
+  .toc-active {
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
+  }
+</style>
+
+<script>
+  const initToc = () => {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+    if (links.length === 0) return;
+    const targets = links
+      .map((l) => document.querySelector<HTMLElement>(l.getAttribute('data-toc-link') ?? ''))
+      .filter((el): el is HTMLElement => el !== null);
+    if (targets.length === 0) return;
+
+    const byId = new Map<string, HTMLAnchorElement>();
+    links.forEach((l) => byId.set((l.getAttribute('href') ?? '').slice(1), l));
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            links.forEach((l) => l.classList.remove('toc-active'));
+            byId.get(entry.target.id)?.classList.add('toc-active');
+          }
+        });
+      },
+      { rootMargin: '-80px 0px -70% 0px' },
+    );
+    targets.forEach((t) => io.observe(t));
+  };
+
+  document.addEventListener('astro:page-load', initToc);
+</script>

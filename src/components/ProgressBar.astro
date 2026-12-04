@@ -1,0 +1,20 @@
+---
+// Полоса прогресса чтения: CSS scroll-driven animation, JS-фолбэк
+---
+<div class="reading-progress" aria-hidden="true"></div>
+
+<script>
+  const update = () => {
+    const el = document.querySelector<HTMLElement>('.reading-progress');
+    if (!el) return;
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    const p = max > 0 ? Math.min(1, h.scrollTop / max) : 0;
+    el.style.scale = `${p} 1`;
+  };
+
+  if (!CSS.supports('animation-timeline: scroll()')) {
+    document.addEventListener('scroll', update, { passive: true });
+    document.addEventListener('astro:page-load', update);
+  }
+</script>

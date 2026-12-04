@@ -1,0 +1,16 @@
+---
+import { SITE } from '../config';
+---
+<footer class="border-t border-line/70">
+  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <div>
+      <p class="text-sm font-medium">© {new Date().getFullYear()} {SITE.name}</p>
+      <p class="mt-1 font-mono text-xs text-muted">astro · tailwind · markdown</p>
+    </div>
+    <nav class="flex items-center gap-5 text-sm text-muted" aria-label="Дополнительные ссылки">
+      <a href={SITE.github} class="transition-colors hover:text-accent" target="_blank" rel="noopener">GitHub</a>
+      <a href="/rss.xml" class="transition-colors hover:text-accent">RSS</a>
+      <a href="/search" class="transition-colors hover:text-accent">Поиск</a>
+    </nav>
+  </div>
+</footer>

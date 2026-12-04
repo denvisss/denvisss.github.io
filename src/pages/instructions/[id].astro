@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const items = await getCollection('instructions', ({ data }) => !data.draft);
+  return items.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const { Content, headings } = await render(item);
+---
+<ArticleLayout
+  title={item.data.title}
+  description={item.data.description}
+  backHref="/instructions"
+  backLabel="все инструкции"
+  section="Инструкция"
+  headings={headings}
+  minutes={Math.max(1, Math.round((item.body ?? '').trim().split(/\s+/).filter(Boolean).length / 160))}
+  tags={item.data.tags}
+>
+  <Content />
+</ArticleLayout>

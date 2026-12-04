@@ -1,0 +1,67 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { byDateDesc } from '../../utils';
+
+export async function getStaticPaths() {
+  const items = (await getCollection('articles', ({ data }) => !data.draft)).sort(byDateDesc);
+  return items.map((item, i) => ({
+    params: { id: item.id },
+    props: {
+      item,
+      prev: items[i + 1] ?? null,
+      next: items[i - 1] ?? null,
+    },
+  }));
+}
+
+const { item, prev, next } = Astro.props;
+const { Content, headings } = await render(item);
+---
+<ArticleLayout
+  title={item.data.title}
+  description={item.data.description}
+  backHref="/articles"
+  backLabel="все статьи"
+  section="Статья"
+  headings={headings}
+  minutes={Math.max(1, Math.round((item.body ?? '').trim().split(/\s+/).filter(Boolean).length / 160))}
+  pubDate={item.data.pubDate}
+  updated={item.data.updated}
+  cover={item.data.cover}
+  tags={item.data.tags}
+>
+  <Content />
+
+  {(prev || next) && (
+    <nav class="mt-14 grid gap-4 border-t border-line pt-8 sm:grid-cols-2" aria-label="Соседние статьи">
+      {prev ? (
+        <a
+          href={`/articles/${prev.id}`}
+          class="group rounded-xl border border-line bg-surface p-4 transition-colors hover:border-accent/60"
+        >
+          <span class="flex items-center gap-1.5 font-mono text-[11px] text-muted">
+            <Icon name="arrow-left" size={13} />
+            предыдущая
+          </span>
+          <span class="mt-2 block font-medium transition-colors group-hover:text-accent">{prev.data.title}</span>
+        </a>
+      ) : (
+        <span aria-hidden="true"></span>
+      )}
+      {next && (
+        <a
+          href={`/articles/${next.id}`}
+          class="group rounded-xl border border-line bg-surface p-4 text-right transition-colors hover:border-accent/60 sm:col-start-2"
+        >
+          <span class="flex items-center justify-end gap-1.5 font-mono text-[11px] text-muted">
+            следующая
+            <Icon name="arrow-right" size={13} />
+          </span>
+          <span class="mt-2 block font-medium transition-colors group-hover:text-accent">{next.data.title}</span>
+        </a>
+      )}
+    </nav>
+  )}
+</ArticleLayout>

@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContentCard from '../../components/ContentCard.astro';
+import { formatDate } from '../../utils';
+
+const mods = (await getCollection('mods', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+<BaseLayout title="Моды — denvisss" description="Моды и дополнения: версии, история изменений, установка.">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
+    <header class="border-b border-line pb-8">
+      <p class="eyebrow">Раздел</p>
+      <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Моды</h1>
+      <p class="mt-3 max-w-xl text-muted">
+        Моды и дополнения: у каждого — текущая версия, дата обновления и инструкция по установке.
+      </p>
+      <p class="mt-4 font-mono text-xs text-muted">{mods.length} шт.</p>
+    </header>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {mods.map((m) => (
+        <ContentCard
+          href={`/mods/${m.id}`}
+          eyebrow={m.data.target}
+          badge={`v${m.data.version}`}
+          title={m.data.title}
+          description={m.data.description}
+          meta={[formatDate(m.data.date)]}
+          tags={m.data.tags.slice(0, 3)}
+        />
+      ))}
+    </div>
+  </div>
+</BaseLayout>

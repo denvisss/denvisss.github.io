@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: cls } = Astro.props;
+---
+<button
+  data-theme-toggle
+  class={`theme-toggle ${cls ?? ''}`}
+  aria-label="Переключить тему"
+  title="Переключить тему"
+>
+  <span class="icon-sun"><Icon name="sun" size={18} /></span>
+  <span class="icon-moon"><Icon name="moon" size={18} /></span>
+</button>
+
+<script>
+  function toggleTheme(btn: HTMLElement) {
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const set = () => {
+      root.dataset.theme = next;
+      localStorage.setItem('theme', next);
+    };
+
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const startVT = (document as any).startViewTransition;
+    if (!startVT || reduce) {
+      set();
+      return;
+    }
+
+    const r = btn.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const radius = Math.hypot(
+      Math.max(x, innerWidth - x),
+      Math.max(y, innerHeight - y),
+    );
+
+    const vt = startVT.call(document, set);
+    vt.ready.then(() => {
+      (document.documentElement as any).animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${radius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 450,
+          easing: 'cubic-bezier(.4, 0, .2, 1)',
+          pseudoElement: '::view-transition-new(root)',
+        },
+      );
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-theme-toggle]');
+    if (btn) toggleTheme(btn);
+  });
+</script>
