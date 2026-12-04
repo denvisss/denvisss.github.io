@@ -8,20 +8,12 @@ import { byDateDesc, plural, readingTime, STATUS_LABEL, formatDate } from '../ut
 
 const allProjects = await getCollection('projects', ({ data }) => !data.draft);
 const allArticles = (await getCollection('articles', ({ data }) => !data.draft)).sort(byDateDesc);
-const allInstructions = (await getCollection('instructions', ({ data }) => !data.draft)).sort(
-  (a, b) => a.data.order - b.data.order,
-);
-const allMods = (await getCollection('mods', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
-);
 
 const featured = allProjects.filter((p) => p.data.featured).slice(0, 3);
-const latestArticles = allArticles.slice(0, 3);
+const latestArticles = allArticles.slice(0, 6);
 const stats = [
   `${allProjects.length} ${plural(allProjects.length, ['проект', 'проекта', 'проектов'])}`,
   `${allArticles.length} ${plural(allArticles.length, ['статья', 'статьи', 'статей'])}`,
-  `${allInstructions.length} ${plural(allInstructions.length, ['инструкция', 'инструкции', 'инструкций'])}`,
-  `${allMods.length} ${plural(allMods.length, ['мод', 'мода', 'модов'])}`,
 ];
 ---
 <BaseLayout title={SITE.title}>
@@ -32,33 +24,33 @@ const stats = [
     <div
       class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:py-24"
     >
-      <div>
+      <div class="min-w-0">
         <p class="eyebrow hero-in">{SITE.name} · личный сайт</p>
         <h1
           class="hero-in mt-4 max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
           style="animation-delay:.08s"
         >
-          Проекты, моды
+          Проекты
           <br />
           и <span class="bg-gradient-to-r from-accent to-accent-strong bg-clip-text text-transparent">статьи</span>
         </h1>
         <p class="hero-in mt-5 max-w-xl text-lg leading-relaxed text-muted" style="animation-delay:.16s">
-          Всё содержимое сайта — обычные <code class="font-mono text-[0.9em] text-accent">.md</code> файлы:
-          положил файл в папку — статья на сайте, с полным форматированием, подсветкой кода и оглавлением.
+          Linux, отечественный софт и настройка системы — без воды и пересказа документации.
+          Всё содержимое сайта — обычные <code class="font-mono text-[0.9em] text-accent">.md</code> файлы.
         </p>
         <div class="hero-in mt-8 flex flex-wrap gap-3" style="animation-delay:.24s">
-          <a href="/projects" class="btn-primary">
-            Смотреть проекты
+          <a href="/articles" class="btn-primary">
+            Читать статьи
             <Icon name="arrow-right" size={16} />
           </a>
-          <a href="/articles" class="btn-ghost">Читать статьи</a>
+          <a href="/projects" class="btn-ghost">Смотреть проекты</a>
         </div>
         <p class="hero-in mt-10 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted" style="animation-delay:.32s">
           {stats.map((s) => <span>{s}</span>)}
         </p>
       </div>
 
-      <div class="hero-in hidden lg:block" style="animation-delay:.3s">
+      <div class="hero-in hidden min-w-0 lg:block" style="animation-delay:.3s">
         <div class="rounded-2xl border border-line bg-surface shadow-[0_20px_60px_var(--glow)]">
           <div class="flex items-center gap-1.5 border-b border-line px-4 py-3">
             <span class="size-2.5 rounded-full bg-line"></span>
@@ -69,7 +61,7 @@ const stats = [
           <div class="space-y-2.5 p-5 font-mono text-[13px] leading-relaxed">
             <p><span class="text-accent">$</span> npm run dev</p>
             <p class="text-muted">➜ Local: http://localhost:4321/ <span class="text-accent">✓ 312 ms</span></p>
-            <p><span class="text-accent">$</span> cp заметка.md src/content/articles/</p>
+            <p><span class="text-accent">$</span> cp статья.md src/content/articles/</p>
             <p><span class="text-accent">$</span> npm run build</p>
             <p class="text-muted">✓ сборка завершена <span class="text-accent">✓</span></p>
             <p class="text-muted">✓ pagefind: проиндексировано <span class="text-accent">✓</span></p>
@@ -80,139 +72,65 @@ const stats = [
     </div>
   </section>
 
-  <!-- Featured projects -->
+  <!-- Latest articles -->
   <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
     <div class="mb-8 flex items-end justify-between gap-4">
       <div>
-        <p class="eyebrow">Избранное</p>
-        <h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Проекты</h2>
+        <p class="eyebrow">Свежее</p>
+        <h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Статьи</h2>
       </div>
       <a
-        href="/projects"
+        href="/articles"
         class="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent"
       >
-        Все {allProjects.length}
+        Все {allArticles.length}
         <Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-0.5" />
       </a>
     </div>
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {featured.map((p) => (
+      {latestArticles.map((a) => (
         <ContentCard
-          href={`/projects/${p.id}`}
-          eyebrow={String(p.data.year)}
-          badge={STATUS_LABEL[p.data.status]}
-          title={p.data.title}
-          description={p.data.description}
-          tags={p.data.tags.slice(0, 3)}
+          href={`/articles/${a.id}`}
+          eyebrow={a.data.kicker ?? 'статья'}
+          title={a.data.title}
+          description={a.data.description}
+          meta={[formatDate(a.data.pubDate), `${readingTime(a.body ?? '')} мин`]}
+          cover={a.data.cover}
         />
       ))}
     </div>
   </section>
 
-  <!-- Latest articles -->
-  <section class="border-t border-line/70 bg-surface/40">
-    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
-      <div class="mb-8 flex items-end justify-between gap-4">
-        <div>
-          <p class="eyebrow">Свежее</p>
-          <h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Статьи</h2>
+  <!-- Featured projects -->
+  {featured.length > 0 && (
+    <section class="border-t border-line/70 bg-surface/40">
+      <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
+        <div class="mb-8 flex items-end justify-between gap-4">
+          <div>
+            <p class="eyebrow">Избранное</p>
+            <h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Проекты</h2>
+          </div>
+          <a
+            href="/projects"
+            class="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent"
+          >
+            Все {allProjects.length}
+            <Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-0.5" />
+          </a>
         </div>
-        <a
-          href="/articles"
-          class="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent"
-        >
-          Все {allArticles.length}
-          <Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-0.5" />
-        </a>
-      </div>
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {latestArticles.map((a) => (
-          <ContentCard
-            href={`/articles/${a.id}`}
-            eyebrow="статья"
-            title={a.data.title}
-            description={a.data.description}
-            meta={[formatDate(a.data.pubDate), `${readingTime(a.body ?? '')} мин`]}
-            cover={a.data.cover}
-          />
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Instructions + mods -->
-  <section class="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:py-20">
-    <div class="min-w-0">
-      <div class="mb-6 flex items-end justify-between gap-4">
-        <div>
-          <p class="eyebrow">Как это устроено</p>
-          <h2 class="mt-2 text-2xl font-semibold tracking-tight">Инструкции</h2>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.map((p) => (
+            <ContentCard
+              href={`/projects/${p.id}`}
+              eyebrow={String(p.data.year)}
+              badge={STATUS_LABEL[p.data.status]}
+              title={p.data.title}
+              description={p.data.description}
+              tags={p.data.tags.slice(0, 3)}
+            />
+          ))}
         </div>
-        <a
-          href="/instructions"
-          class="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent"
-        >
-          Все
-          <Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-0.5" />
-        </a>
       </div>
-      <ul class="space-y-3">
-        {allInstructions.slice(0, 4).map((i) => (
-          <li>
-            <a
-              href={`/instructions/${i.id}`}
-              class="group flex items-center justify-between gap-4 rounded-xl border border-line bg-surface px-4 py-3.5 transition-colors hover:border-accent/60"
-            >
-              <span class="min-w-0">
-                <span class="block truncate text-[15px] font-medium transition-colors group-hover:text-accent">
-                  {i.data.title}
-                </span>
-                <span class="mt-0.5 block truncate text-xs text-muted">{i.data.description}</span>
-              </span>
-              <Icon
-                name="arrow-right"
-                size={15}
-                class="shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
-              />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-    <div class="min-w-0">
-      <div class="mb-6 flex items-end justify-between gap-4">
-        <div>
-          <p class="eyebrow">Файлы и обновления</p>
-          <h2 class="mt-2 text-2xl font-semibold tracking-tight">Моды</h2>
-        </div>
-        <a
-          href="/mods"
-          class="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent"
-        >
-          Все {allMods.length}
-          <Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-0.5" />
-        </a>
-      </div>
-      <ul class="space-y-3">
-        {allMods.slice(0, 4).map((m) => (
-          <li>
-            <a
-              href={`/mods/${m.id}`}
-              class="group flex items-center justify-between gap-4 rounded-xl border border-line bg-surface px-4 py-3.5 transition-colors hover:border-accent/60"
-            >
-              <span class="min-w-0">
-                <span class="block truncate text-[15px] font-medium transition-colors group-hover:text-accent">
-                  {m.data.title}
-                </span>
-                <span class="mt-0.5 block truncate font-mono text-xs text-muted">{m.data.target}</span>
-              </span>
-              <span class="shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
-                v{m.data.version}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+    </section>
+  )}
 </BaseLayout>

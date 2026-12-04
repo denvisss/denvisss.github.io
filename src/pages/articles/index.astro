@@ -6,13 +6,18 @@ import { byDateDesc, formatDate, readingTime } from '../../utils';
 
 const articles = (await getCollection('articles', ({ data }) => !data.draft)).sort(byDateDesc);
 ---
-<BaseLayout title="Статьи — denvisss" description="Статьи и заметки: веб-разработка, инструменты, опыт.">
+<BaseLayout
+  title="Статьи — denvisss"
+  description="Инструкции и разборы: Astra Linux, 1С, КриптоПро, Рутокен, оптимизация сети и полезный софт для Windows."
+>
   <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
     <header class="border-b border-line pb-8">
       <p class="eyebrow">Раздел</p>
       <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Статьи</h1>
-      <p class="mt-3 max-w-xl text-muted">
-        Заметки о разработке, инструментах и опыте. Новые статьи добавляются обычным .md файлом.
+      <p class="mt-3 max-w-2xl text-muted">
+        Пошаговые инструкции и разборы: переход на Astra Linux, 1С и КриптоПро, настройка сети
+        для игр, полезные утилиты. Каждая статья проверена на практике — с командами, таблицами
+        и разбором типовых ошибок.
       </p>
       <p class="mt-4 font-mono text-xs text-muted">{articles.length} шт.</p>
     </header>
@@ -21,7 +26,7 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft)).so
       {articles.map((a) => (
         <ContentCard
           href={`/articles/${a.id}`}
-          eyebrow="статья"
+          eyebrow={a.data.kicker ?? 'статья'}
           title={a.data.title}
           description={a.data.description}
           meta={[formatDate(a.data.pubDate), `${readingTime(a.body ?? '')} мин`]}

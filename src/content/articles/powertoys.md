@@ -1,15 +1,11 @@
 ---
 title: "Microsoft PowerToys — секретное оружие Windows, о котором вы не знали"
-description: "Microsoft PowerToys"
-pubDate: 2026-11-18
-cover: /images/covers/hello.webp
-tags: ["сайт", "astro"]
-# Черновик: 11 картинок внутри статьи отдают 404 (файлы в апстриме PowerToys переименованы),
-# в теле дублируется <h1>. Вернуть в публикацию после починки.
-draft: true
+description: "Разбор десяти главных утилит PowerToys: FancyZones, PowerToys Run, Text Extractor, Color Picker, PowerRename, Always On Top и другие. Бесплатно, официально, с открытым кодом."
+pubDate: 2026-11-20
+cover: /images/articles/powertoys/cover-169.webp
+kicker: Windows
+tags: ["windows", "powertoys", "утилиты"]
 ---
-
-# Microsoft PowerToys — секретное оружие Windows, о котором вы не знали
 
 **Вы когда-нибудь думали: «Почему в Windows нет простой кнопки, чтобы…»** — закрепить окна поверх других, быстро переименовать 50 файлов, узнать код цвета пикселя или расставить окна по своим зонам одним движением?
 
@@ -23,10 +19,10 @@ draft: true
 
 **Microsoft PowerToys** — это коллекция из **30+ утилит**, которые превращают обычную Windows в инструмент для профи. Каждая утилита решает одну конкретную задачу, но вместе они дают эффект «вау, почему этого не было в Windows с самого начала?»
 
-[![PowerToys — главная](https://raw.githubusercontent.com/microsoft/PowerToys/main/doc/images/readme/powertoys-main.png)](https://github.com/microsoft/PowerToys/releases/latest)
+![PowerToys — главная](/images/articles/powertoys/banner.webp)
 
-**Последняя версия:** v0.102 (ноябрь 2026)  
-**Лицензия:** полностью бесплатная, MIT  
+**Последняя версия:** v0.102 (ноябрь 2026)
+**Лицензия:** полностью бесплатная, MIT
 **Совместимость:** Windows 10 (20H1+) и Windows 11
 
 > ⚡ **Важно:** PowerToys работает *рядом* с Windows. Не заменяет, не лочит систему, не требует перезагрузки. Выключили утилиту — стало как раньше.
@@ -42,8 +38,6 @@ draft: true
 ### 1. 🪟 FancyZones — расстановка окон как у профи
 
 Встроенный мультимониторный менеджер Windows? Его нет. Но FancyZones делает это **в сто раз лучше**.
-
-[![FancyZones](https://raw.githubusercontent.com/microsoft/PowerToys/main/doc/images/readme/fancyzones-overview.png)](https://github.com/microsoft/PowerToys/releases/latest)
 
 **Что делает:** создаёт на экране **настраиваемые зоны**, в которые окна цепляются как магниты. Перетащили окно — оно автоматически заняло нужную зону.
 
@@ -72,8 +66,6 @@ draft: true
 
 Забыли, где лежит файл? Хотите быстро что-то запустить? Не тяните руку к меню «Пуск» — нажмите **Alt+Пробел**.
 
-[![PowerToys Run](https://raw.githubusercontent.com/microsoft/PowerToys/main/doc/images/readme/powertoys-run-overview.png)](https://github.com/microsoft/PowerToys/releases/latest)
-
 **Что делает:** всплывает строка поиска *поверх всех окон* — ищет приложения, файлы, папки, а ещё вычисляет формулы, конвертирует единицы и работает с переменными.
 
 **Что умеет (помимо поиска программ):**
@@ -96,8 +88,6 @@ draft: true
 
 Хотите скопировать текст из видео, скриншота или другого приложения, где текст нельзя выделить?
 
-[![Text Extractor](https://raw.githubusercontent.com/microsoft/PowerToys/main/doc/images/readme/text-extractor-overview.png)](https://github.com/microsoft/PowerToys/releases/latest)
-
 **Что делает:** делает скриншот любой области экрана — и **распознаёт текст** с помощью OCR (узнаёт символы на картинке).
 
 **Инструкция:**
@@ -118,8 +108,6 @@ draft: true
 ### 4. 🎨 Color Picker — пипетка для всего экрана
 
 Запомните сочетание: **Win+Shift+C**. После этого оно будет жить у вас в пальцах.
-
-[![Color Picker](https://raw.githubusercontent.com/microsoft/PowerToys/main/doc/images/readme/color-picker-overview.png)](https://github.com/microsoft/PowerToys/releases/latest)
 
 **Что делает:** наводите курсор на любой пиксель экрана — и получаете его **цвет в любом формате**: HEX, RGB, HSL, CMYK.
 
@@ -142,8 +130,6 @@ draft: true
 ### 5. ⌨️ Keyboard Manager — переназначьте всё что угодно
 
 Вам нравится, чтобы `Ctrl+C` делал что-то другое? Вы хотите поменять местами `Ctrl` и `Win`? Забыли, как работает клавиша `CapsLock`?
-
-[![Keyboard Manager](https://raw.githubusercontent.com/microsoft/PowerToys/main/doc/images/readme/keyboard-manager-overview.png)](https://github.com/microsoft/PowerToys/releases/latest)
 
 **Что делает:** позволяет **переназначить любую клавишу** или **создать своё сочетание**.
 
@@ -177,8 +163,6 @@ draft: true
 
 Представьте: вы скачали 50 фотографий и хотите переименовать все в `отпуск_001.jpg`, `отпуск_002.jpg`... Классический проводник это не умеет. PowerRename — да.
 
-[![PowerRename](https://raw.githubusercontent.com/microsoft/PowerToys/main/doc/images/readme/powertools-overview-pr.png)](https://github.com/microsoft/PowerToys/releases/latest)
-
 **Что делает:** массовое переименование с поддержкой **поиска, замены и регулярных выражений** прямо из контекстного меню.
 
 **Как пользоваться:**
@@ -201,8 +185,6 @@ draft: true
 
 Нужно, чтобы браузер с документацией всегда был на виду, пока вы работаете в Word?
 
-[![Always On Top](https://raw.githubusercontent.com/microsoft/PowerToys/main/doc/images/readme/always-on-top-overview.png)](https://github.com/microsoft/PowerToys/releases/latest)
-
 **Что делает:** закрепляет **любое окно поверх остальных**. Просто нажмите **Win+Ctrl+T** на выбранном окне.
 
 **Как работает:**
@@ -223,8 +205,6 @@ draft: true
 
 Нужно скачать большой файл, но Windows через час уйдёт в сон? Хотите смотреть видео на ноутбуке без выключения экрана?
 
-[![Awake](https://raw.githubusercontent.com/microsoft/PowerToys/main/doc/images/readme/awake-overview.png)](https://github.com/microsoft/PowerToys/releases/latest)
-
 **Что делает:** предотвращает переход ПК в **спящий режим**, **выключение экрана** или **сон** — по вашему расписанию.
 
 **Режимы работы:**
@@ -243,8 +223,6 @@ draft: true
 
 ### 9. 🖱 Mouse Utilities — подсветка курсора и другие фишки
 
-[![Mouse Utilities](https://raw.githubusercontent.com/microsoft/PowerToys/main/doc/images/readme/mouse-utilities-overview.png)](https://github.com/microsoft/PowerToys/releases/latest)
-
 **Что делает:** делает курсор видимым, добавляет лупу и другие функции мыши.
 
 **Внутри 3 утилиты:**
@@ -257,9 +235,7 @@ draft: true
 
 ---
 
-### 10. 📏 Screen Ruler — линейка и линейная линейка
-
-[![Screen Ruler](https://raw.githubusercontent.com/microsoft/PowerToys/main/doc/images/readme/screen-ruler-overview.png)](https://github.com/microsoft/PowerToys/releases/latest)
+### 10. 📏 Screen Ruler — линейка на экране
 
 **Что делает:** рисует **линейки с делениями** прямо на экране. Измеряет расстояния и размеры элементов.
 
@@ -309,7 +285,7 @@ draft: true
 
 Откройте терминал и введите:
 
-```
+```text
 winget install Microsoft.PowerToys
 ```
 
@@ -380,7 +356,7 @@ Shortcut Guide + Mouse Utilities + Awake = научился горячим кл�
 
 ## 💬 Итог
 
-**Microsoft PowerToys — это как апгрейд для Windows, которыйMicrosoft сама вам не предложила.**
+**Microsoft PowerToys — это как апгрейд для Windows, который Microsoft сама вам не предложила.**
 
 30+ утилит, которые решают реальные задачи. Бесплатные. Официальные. С открытым исходным кодом.
 
@@ -393,17 +369,3 @@ Shortcut Guide + Mouse Utilities + Awake = научился горячим кл�
 🔗 [GitHub Releases](https://github.com/microsoft/PowerToys/releases/latest)
 
 🔗 [Официальная документация](https://learn.microsoft.com/windows/powertoys/)
-
----
-
-**Ставьте 👍, если статья была полезной!** Подписывайтесь — на канале **Technote** разбираю только те программы, которыми пользуюсь сам.
-
-**А какой утилитой из PowerToys пользуетесь вы? Делитесь в комментариях!** 👇
-
----
-
-#PowerToys #Windows #полезныепрограммы #бесплатно #продуктивность #Windows10 #Windows11 #утилиты #настройкаWindows #Microsoft #лайфхаки #гайд #инструкция #программы #инструменты #openSource
-
----
-
-*Если статья помогла — поделитесь с друзьями, которым тоже нужна более удобная Windows!* 😊

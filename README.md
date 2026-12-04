@@ -46,22 +46,50 @@ node tools/gh-pages-server.mjs   # http://127.0.0.1:4399
 ```text
 src/
   content/            ← весь контент сайта
-    articles/         ← статьи (.md)
-    instructions/     ← инструкции (.md)
+    articles/         ← статьи и инструкции (.md)
     projects/         ← проекты (.md)
-    mods/             ← моды (.md)
   layouts/            ← каркасы страниц
   components/         ← хедер, карточки, оглавление…
-  pages/              ← маршруты: /, /articles, /search…
+  pages/              ← маршруты: /, /articles, /projects, /search…
   styles/global.css   ← темы и дизайн-система
-public/               ← статика как есть: картинки, иконки, .nojekyll
+public/
+  images/articles/    ← картинки статей, по папке на статью (.webp)
+  icons/              ← иконки PWA (any + maskable, 192/512)
+  .nojekyll
 .github/workflows/    ← деплой на GitHub Pages
+tools/                ← локальный сервер «как GitHub Pages»
 ```
 
-## Как добавить контент
+## Как добавить статью
 
-Положить `.md` в нужную папку `src/content/<раздел>/` — имя файла станет адресом.
-Подробные инструкции лежат на самом сайте в разделе `/instructions`.
+1. Создать `src/content/articles/<slug>.md` — имя файла станет адресом `/articles/<slug>/`.
+2. Заполнить frontmatter:
+
+```md
+---
+title: "Заголовок статьи"
+description: "Одно-два предложения — попадает в карточку, поиск и RSS."
+pubDate: 2026-12-04
+cover: /images/articles/<slug>/cover.webp
+kicker: "Astra Linux"          # необязательно: подпись над заголовком в карточке
+tags: ["astra linux", "1с"]
+draft: false                   # true — скрыть с сайта, RSS и поиска
+---
+```
+
+3. Положить картинки в `public/images/articles/<slug>/` и ссылаться от корня:
+   `![Подпись](/images/articles/<slug>/schema.webp)`.
+
+Правила, которые стоит соблюдать:
+
+- **Обложка — 16:9.** Карточки и шапка статьи обрезают картинку под 16:9
+  (`object-cover`), поэтому баннеры других пропорций теряют края.
+- **В теле не должно быть `<h1>`.** Заголовок берётся из `title`, второй H1 ломает
+  структуру страницы и SEO.
+- **Картинки — локальные `.webp`.** Внешние CDN-ссылки отваливаются и не попадают
+  в офлайн-кэш PWA.
+- **Таблицы и код** поддерживаются как есть; заголовки `##`/`###` автоматически
+  попадают в оглавление справа.
 
 Схемы frontmatter описаны в `src/content.config.ts` (Zod). Если обязательное поле
 пропущено или дата написана неверно — сборка упадёт с понятной ошибкой.
@@ -71,7 +99,9 @@ public/               ← статика как есть: картинки, ик
 Пуш в `main` → GitHub Actions собирает сайт и публикует `dist/`.
 Ручной запуск: вкладка **Actions** → **Deploy to GitHub Pages** → **Run workflow**.
 
-### Первый деплой
+Репозиторий уже создан и настроен, Pages включён с источником **GitHub Actions**.
+
+### Первый деплой с нуля
 
 ```bash
 # 1. Создать на GitHub пустой репозиторий с именем denvisss.github.io (без README)

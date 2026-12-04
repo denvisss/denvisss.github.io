@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Иллюстрация: генеративный AI — нейросеть и изображение">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0b12"/>
+      <stop offset="1" stop-color="#12101f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.28" r="0.55">
+      <stop offset="0" stop-color="#8b8cf9" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#8b8cf9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a5a6ff"/>
+      <stop offset="0.55" stop-color="#6d5cf6"/>
+      <stop offset="1" stop-color="#c04df0"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8b8cf9" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#8b8cf9" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#c04df0" stop-opacity="0.2"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+
+  <!-- нейросеть слева -->
+  <g stroke="url(#edge)" stroke-width="1.6" fill="none">
+    <path d="M170 200 L320 160 M170 200 L320 290 M170 200 L320 420
+             M170 335 L320 160 M170 335 L320 290 M170 335 L320 420
+             M170 470 L320 290 M170 470 L320 420
+             M320 160 L470 235 M320 290 L470 235 M320 420 L470 235
+             M320 160 L470 400 M320 290 L470 400 M320 420 L470 400"/>
+  </g>
+  <g fill="#0b0b12" stroke="#8b8cf9" stroke-width="2">
+    <circle cx="170" cy="200" r="9" fill="#8b8cf9"/>
+    <circle cx="170" cy="335" r="9" fill="#6d5cf6"/>
+    <circle cx="170" cy="470" r="9" fill="#a5a6ff"/>
+    <circle cx="320" cy="160" r="7"/>
+    <circle cx="320" cy="290" r="7"/>
+    <circle cx="320" cy="420" r="7"/>
+    <circle cx="470" cy="235" r="11" fill="#c04df0" stroke="#c04df0"/>
+    <circle cx="470" cy="400" r="11" fill="#8b8cf9" stroke="#8b8cf9"/>
+  </g>
+
+  <!-- сгенерированное изображение справа -->
+  <g transform="translate(650 150)">
+    <rect x="0" y="0" width="380" height="380" rx="26" fill="#101018" stroke="#2a2a3d" stroke-width="1.5"/>
+    <rect x="22" y="22" width="336" height="336" rx="16" fill="url(#orb)" opacity="0.16"/>
+    <circle cx="190" cy="190" r="118" fill="url(#orb)" opacity="0.85"/>
+    <circle cx="190" cy="190" r="118" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.5"/>
+    <path d="M40 292 Q120 210 200 258 T348 226" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M40 320 Q130 250 210 292 T348 262" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+    <g fill="#ffffff" fill-opacity="0.75">
+      <circle cx="96" cy="96" r="4"/><circle cx="300" cy="120" r="3"/><circle cx="286" cy="292" r="3.5"/>
+    </g>
+  </g>
+
+  <!-- подпись -->
+  <g font-family="Inter, Segoe UI, sans-serif" fill="#9d9da7">
+    <text x="60" y="612" font-size="21" letter-spacing="5" fill="#8b8cf9">AXORA AI</text>
+    <text x="60" y="646" font-size="17" letter-spacing="1.5">генерация изображений и текста на устройстве</text>
+  </g>
+</svg>
