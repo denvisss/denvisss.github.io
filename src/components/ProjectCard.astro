@@ -1,0 +1,95 @@
+---
+import Icon from './Icon.astro';
+import { STATUS_LABEL } from '../utils';
+
+interface Props {
+  href: string;
+  title: string;
+  tagline: string;
+  description: string;
+  year: number;
+  status: string;
+  cover?: string;
+  icon?: string;
+  accent?: string;
+  version?: string;
+  platform?: string;
+  stack?: string[];
+  repo?: string;
+}
+
+const {
+  href,
+  title,
+  tagline,
+  description,
+  year,
+  status,
+  cover,
+  icon,
+  accent = 'var(--accent)',
+  version,
+  platform,
+  stack = [],
+  repo,
+} = Astro.props;
+
+const statusDot = { active: 'bg-emerald-500', done: 'bg-accent', idea: 'bg-amber-500' }[status] ?? 'bg-muted';
+---
+<a href={href} class="card reveal group flex flex-col overflow-hidden">
+  <div class="relative aspect-[16/9] overflow-hidden border-b border-line bg-elev">
+    {cover ? (
+      <img
+        src={cover}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        class="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+      />
+    ) : (
+      <div class="grid size-full place-items-center text-muted">нет обложки</div>
+    )}
+    <span
+      class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/55 to-transparent"
+      aria-hidden="true"
+    ></span>
+    {icon && (
+      <span class="absolute left-4 top-4 grid size-11 place-items-center rounded-xl border border-white/15 bg-black/45 p-1.5 backdrop-blur-md">
+        <img src={icon} alt="" class="size-full object-contain" loading="lazy" decoding="async" />
+      </span>
+    )}
+    <span class="absolute bottom-3 left-4 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[11px] font-medium text-white/90 backdrop-blur-md">
+      <span class={`size-1.5 rounded-full ${statusDot}`}></span>
+      {STATUS_LABEL[status]}
+    </span>
+    {version && (
+      <span class="absolute bottom-3 right-4 rounded-full bg-white/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-md">
+        v{version}
+      </span>
+    )}
+  </div>
+
+  <div class="flex flex-1 flex-col p-5">
+    <div class="flex items-center gap-2 font-mono text-[11px] text-muted">
+      <span>{year}</span>
+      {platform && <><span aria-hidden="true">·</span><span>{platform}</span></>}
+    </div>
+
+    <h3 class="mt-2 text-lg font-semibold tracking-tight transition-colors group-hover:text-accent">
+      {title}
+    </h3>
+    <p class="mt-1 text-sm font-medium" style={`color:${accent}`}>{tagline}</p>
+    <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{description}</p>
+
+    {stack.length > 0 && (
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        {stack.slice(0, 4).map((s) => <span class="chip">{s}</span>)}
+      </div>
+    )}
+
+    <span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-muted transition-colors group-hover:text-accent">
+      Подробнее
+      <Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-0.5" />
+    </span>
+  </div>
+</a>

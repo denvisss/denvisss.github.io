@@ -54,6 +54,7 @@ src/
   styles/global.css   ← темы и дизайн-система
 public/
   images/articles/    ← картинки статей, по папке на статью (.webp)
+  images/projects/    ← иконки, обложки и скриншоты проектов
   icons/              ← иконки PWA (any + maskable, 192/512)
   .nojekyll
 .github/workflows/    ← деплой на GitHub Pages
@@ -93,6 +94,48 @@ draft: false                   # true — скрыть с сайта, RSS и п�
 
 Схемы frontmatter описаны в `src/content.config.ts` (Zod). Если обязательное поле
 пропущено или дата написана неверно — сборка упадёт с понятной ошибкой.
+
+## Как добавить проект
+
+1. Создать `src/content/projects/<slug>.md` — адрес будет `/projects/<slug>/`.
+2. Заполнить frontmatter (все поля, кроме `title`, `tagline`, `description`, `year`, — опциональные):
+
+```md
+---
+title: "Название"
+tagline: "Короткий слоган одной строкой"
+description: "Одно-два предложения для карточки и поиска."
+year: 2026
+status: active                  # active | done | idea
+version: "1.3.0"
+license: "MIT"
+platform: "Windows 10/11 x64"
+accent: "#4f9cf9"               # цвет слогана, метрик и маркеров
+cover: /images/projects/<slug>/cover.webp   # 16:9
+icon: /images/projects/<slug>/icon.webp     # квадратная, 96×96 и больше
+stack: ["C#", ".NET 8", "WPF"]
+metrics:
+  - { value: "244", label: "автотеста" }
+features:
+  - title: "Возможности"
+    icon: "⚡"
+    items: ["пункт", "пункт"]
+screenshots:
+  - { src: /images/projects/<slug>/screen.webp, alt: "Что на скриншоте", caption: "Подпись" }
+links:
+  - { label: "Скачать", href: "https://…", note: "что внутри" }
+repo: "https://github.com/denvisss/<repo>"
+featured: true                  # показывать в блоке «Избранное» на главной
+---
+```
+
+Тело статьи — обычный Markdown: он выводится между характеристиками и блоком
+«Возможности». Кнопки в шапке строятся автоматически: первая ссылка с словом
+«скачать» становится главной, `repo` даёт кнопку исходников, остальные ссылки
+попадают в блок «Ссылки» внизу (совпадающие с `repo` не дублируются).
+
+Картинки проектов лежат в `public/images/projects/<slug>/`, формат — `.webp`.
+Обложка обязательно 16:9: карточки и шапка обрезают её под этот формат.
 
 ## Деплой
 

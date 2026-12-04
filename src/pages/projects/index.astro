@@ -1,33 +1,44 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ContentCard from '../../components/ContentCard.astro';
-import { STATUS_LABEL } from '../../utils';
+import ProjectCard from '../../components/ProjectCard.astro';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
   (a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.year - a.data.year,
 );
 ---
-<BaseLayout title="Проекты — denvisss" description="Мои проекты: что сделано, что в работе, что в планах.">
+<BaseLayout
+  title="Проекты — denvisss"
+  description="Программы и устройства: WPIC для Windows, умная лампа на ESP8266, Android-клиент для AI. Открытый код, релизы и документация."
+>
   <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
     <header class="border-b border-line pb-8">
       <p class="eyebrow">Раздел</p>
       <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Проекты</h1>
-      <p class="mt-3 max-w-xl text-muted">
-        Что сделано, что в работе, что в планах. Каждый проект — страница с описанием и ссылками.
+      <p class="mt-3 max-w-2xl text-muted">
+        Программы и устройства, которые я делаю сам: от утилиты для чистой Windows до умной лампы
+        на ESP8266 и Android-клиента для генеративного AI. Всё с открытым кодом — можно скачать,
+        собрать и доработать.
       </p>
       <p class="mt-4 font-mono text-xs text-muted">{projects.length} шт.</p>
     </header>
 
     <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {projects.map((p) => (
-        <ContentCard
+        <ProjectCard
           href={`/projects/${p.id}`}
-          eyebrow={String(p.data.year)}
-          badge={STATUS_LABEL[p.data.status]}
           title={p.data.title}
+          tagline={p.data.tagline}
           description={p.data.description}
-          tags={p.data.tags.slice(0, 3)}
+          year={p.data.year}
+          status={p.data.status}
+          cover={p.data.cover}
+          icon={p.data.icon}
+          accent={p.data.accent}
+          version={p.data.version}
+          platform={p.data.platform}
+          stack={p.data.stack}
+          repo={p.data.repo}
         />
       ))}
     </div>

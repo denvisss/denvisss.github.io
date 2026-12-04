@@ -2,9 +2,10 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContentCard from '../components/ContentCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import Icon from '../components/Icon.astro';
 import { SITE } from '../config';
-import { byDateDesc, plural, readingTime, STATUS_LABEL, formatDate } from '../utils';
+import { byDateDesc, plural, readingTime, formatDate } from '../utils';
 
 const allProjects = await getCollection('projects', ({ data }) => !data.draft);
 const allArticles = (await getCollection('articles', ({ data }) => !data.draft)).sort(byDateDesc);
@@ -120,13 +121,19 @@ const stats = [
         </div>
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((p) => (
-            <ContentCard
+            <ProjectCard
               href={`/projects/${p.id}`}
-              eyebrow={String(p.data.year)}
-              badge={STATUS_LABEL[p.data.status]}
               title={p.data.title}
+              tagline={p.data.tagline}
               description={p.data.description}
-              tags={p.data.tags.slice(0, 3)}
+              year={p.data.year}
+              status={p.data.status}
+              cover={p.data.cover}
+              icon={p.data.icon}
+              accent={p.data.accent}
+              version={p.data.version}
+              platform={p.data.platform}
+              stack={p.data.stack}
             />
           ))}
         </div>
