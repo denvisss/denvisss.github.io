@@ -1,16 +1,37 @@
 ---
 import { SITE } from '../config';
+
+const year = new Date().getFullYear();
+const counts = [
+  { label: 'проектов', value: '3' },
+  { label: 'статей', value: '7' },
+];
 ---
-<footer class="border-t border-line/70">
-  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-    <div>
-      <p class="text-sm font-medium">© {new Date().getFullYear()} {SITE.name}</p>
-      <p class="mt-1 font-mono text-xs text-muted">astro · tailwind · markdown</p>
+<footer class="mt-auto border-t border-line/70">
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+      <div class="font-mono text-[11px] leading-relaxed text-muted">
+        <p class="text-text">© {year} {SITE.name}</p>
+        <p class="mt-1">astro 5 · tailwind 4 · markdown · pagefind</p>
+        <p class="mt-1">
+          содержимое — обычные <span class="text-accent">.md</span> файлы в
+          <span class="text-text">src/content/</span>
+        </p>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px]" aria-label="Дополнительные ссылки">
+        <a href={SITE.github} class="text-muted transition-colors hover:text-accent" target="_blank" rel="noopener">github</a>
+        <a href="/rss.xml" class="text-muted transition-colors hover:text-accent">rss.xml</a>
+        <a href="/search" class="text-muted transition-colors hover:text-accent">поиск</a>
+      </nav>
     </div>
-    <nav class="flex items-center gap-5 text-sm text-muted" aria-label="Дополнительные ссылки">
-      <a href={SITE.github} class="transition-colors hover:text-accent" target="_blank" rel="noopener">GitHub</a>
-      <a href="/rss.xml" class="transition-colors hover:text-accent">RSS</a>
-      <a href="/search" class="transition-colors hover:text-accent">Поиск</a>
-    </nav>
+
+    <div class="mt-6 flex items-center gap-3 border-t border-line-soft pt-4 font-mono text-[10px] text-muted">
+      <span class="text-accent">~/denvisss.site</span>
+      {counts.map((c) => (
+        <span>{c.value} {c.label}</span>
+      ))}
+      <span class="ml-auto hidden sm:inline">build: github actions</span>
+    </div>
   </div>
 </footer>

@@ -3,40 +3,48 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 ---
 <BaseLayout title="Поиск — denvisss" description="Поиск по всем статьям и проектам сайта.">
-  <div class="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:py-20">
-    <header class="text-center">
-      <p class="eyebrow">Pagefind</p>
-      <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Поиск по сайту</h1>
-      <p class="mt-3 text-muted">Статьи и проекты — в одном месте.</p>
+  <div class="mx-auto max-w-2xl px-4 py-10 sm:px-6 lg:py-14">
+    <nav class="flex items-center gap-1.5 font-mono text-[11px] text-muted" aria-label="Хлебные крошки">
+      <a href="/" class="transition-colors hover:text-accent">~</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-text">search/</span>
+    </nav>
+
+    <header class="mt-6">
+      <p class="label">Pagefind</p>
+      <h1 class="mt-2 font-mono text-3xl font-bold tracking-tight sm:text-4xl">Поиск</h1>
+      <p class="mt-3 text-[15px] text-muted">Статьи и проекты — в одном месте. Нажмите <kbd class="rounded-[3px] border border-line-soft bg-elev px-1 py-0.5 font-mono text-[10px]">/</kbd>, чтобы вернуться к полю.</p>
     </header>
 
-    <div class="relative mt-10">
-      <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted">
-        <Icon name="search" size={18} />
-      </span>
-      <input
-        id="search-input"
-        type="search"
-        placeholder="Поиск… (нажмите /)"
-        autocomplete="off"
-        autofocus
-        class="w-full rounded-2xl border border-line bg-surface py-3.5 pl-11 pr-4 text-[15px] outline-none transition-colors placeholder:text-muted focus:border-accent"
-      />
+    <div class="mt-8">
+      <label for="search-input" class="sr-only">Поисковый запрос</label>
+      <div class="flex items-center gap-2 rounded-[6px] border border-line bg-surface px-3 py-2.5 transition-colors focus-within:border-accent">
+        <Icon name="search" size={16} class="shrink-0 text-muted" />
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Поиск…"
+          autocomplete="off"
+          class="w-full bg-transparent font-mono text-sm outline-none placeholder:text-muted"
+        />
+      </div>
     </div>
 
-    <p id="search-status" class="mt-4 font-mono text-xs text-muted" aria-live="polite"></p>
-    <ul id="search-results" class="mt-2 divide-y divide-line"></ul>
+    <p id="search-status" class="mt-4 font-mono text-[11px] text-muted" aria-live="polite"></p>
+    <ul id="search-results" class="mt-2 divide-y divide-line-soft"></ul>
   </div>
 </BaseLayout>
 
 <style is:global>
   .search-result {
     display: block;
-    padding: 1rem 0.25rem;
+    padding: 0.9rem 0.25rem;
   }
   .search-result h2 {
-    font-size: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
     font-weight: 600;
+    color: var(--text);
     transition: color 0.15s ease;
   }
   .search-result:hover h2 {
@@ -104,8 +112,9 @@ import Icon from '../components/Icon.astro';
       try {
         const pf = await ensurePagefind();
         const search = await pf.search(q);
+        const total = search.results.length;
         const results = await Promise.all(search.results.slice(0, 15).map((r: any) => r.data()));
-        status.textContent = `${results.length} ${results.length === 1 ? 'результат' : 'результатов'} по «${q}»`;
+        status.textContent = `${total} ${total === 1 ? 'результат' : total % 10 === 1 && total !== 11 ? 'результат' : 'результатов'} по «${q}»`;
         renderResults(results);
       } catch {
         status.textContent =

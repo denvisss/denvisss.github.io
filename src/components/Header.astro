@@ -7,16 +7,19 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) =>
   href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
 ---
-<header class="sticky top-0 z-50 border-b border-line/70 bg-bg/80 backdrop-blur-md">
-  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-    <a href="/" class="flex items-center gap-2.5 font-semibold tracking-tight">
-      <span class="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-strong text-accent-contrast">
-        <svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="46" cy="44" r="10" fill="none" stroke="currentColor" stroke-width="8"/>
-          <path d="M46 44V18" stroke="currentColor" stroke-width="8" stroke-linecap="round" fill="none"/>
+<header class="sticky top-0 z-50 border-b border-line/70 bg-bg/85 backdrop-blur-md">
+  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <a href="/" class="group flex min-w-0 items-center gap-2.5">
+      <span class="grid size-7 shrink-0 place-items-center rounded-[5px] border border-line bg-surface text-accent">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <path d="M14 2v6h6" />
+          <path d="M8 13h5M8 17h8" />
         </svg>
       </span>
-      <span class="text-[15px]">{SITE.name}</span>
+      <span class="truncate font-mono text-[13px] font-medium tracking-tight">
+        {SITE.name}<span class="text-muted">/</span><span class="text-muted">site</span>
+      </span>
     </a>
 
     <nav class="hidden items-center gap-1 md:flex" aria-label="Основная навигация">
@@ -24,7 +27,7 @@ const isActive = (href: string) =>
         <a
           href={item.href}
           aria-current={isActive(item.href) ? 'page' : undefined}
-          class={`rounded-lg px-3 py-1.5 text-sm transition-colors ${
+          class={`rounded-[4px] px-2.5 py-1.5 font-mono text-xs transition-colors ${
             isActive(item.href)
               ? 'bg-accent-soft font-semibold text-accent'
               : 'text-muted hover:text-text'
@@ -35,33 +38,32 @@ const isActive = (href: string) =>
       ))}
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-1.5">
       <a href="/search" class="theme-toggle" aria-label="Поиск по сайту" title="Поиск">
-        <Icon name="search" size={18} />
+        <Icon name="search" size={16} />
       </a>
       <ThemeToggle />
       <button popovertarget="mobile-menu" class="theme-toggle md:hidden" aria-label="Открыть меню">
-        <Icon name="menu" size={18} />
+        <Icon name="menu" size={16} />
       </button>
     </div>
   </div>
 </header>
 
 <div id="mobile-menu" popover class="menu-popover md:hidden">
-  <nav class="flex flex-col gap-1" aria-label="Мобильная навигация">
+  <nav class="flex flex-col" aria-label="Мобильная навигация">
     {NAV.map((item) => (
       <a
         href={item.href}
-        class={`rounded-xl px-3 py-2.5 text-[15px] transition-colors ${
-          isActive(item.href)
-            ? 'bg-accent-soft font-semibold text-accent'
-            : 'text-text hover:bg-elev'
+        aria-current={isActive(item.href) ? 'page' : undefined}
+        class={`border-b border-line-soft px-1 py-2.5 font-mono text-sm transition-colors last:border-0 ${
+          isActive(item.href) ? 'text-accent' : 'text-text hover:text-accent'
         }`}
       >
         {item.label}
       </a>
     ))}
-    <a href="/search" class="rounded-xl px-3 py-2.5 text-[15px] text-text hover:bg-elev">Поиск</a>
+    <a href="/search" class="px-1 py-2.5 font-mono text-sm text-text hover:text-accent">Поиск</a>
   </nav>
 </div>
 

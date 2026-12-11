@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import Icon from '../../components/Icon.astro';
-import { byDateDesc } from '../../utils';
+import { byDateDesc, readingTime } from '../../utils';
 
 export async function getStaticPaths() {
   const items = (await getCollection('articles', ({ data }) => !data.draft)).sort(byDateDesc);
@@ -22,11 +22,11 @@ const { Content, headings } = await render(item);
 <ArticleLayout
   title={item.data.title}
   description={item.data.description}
+  slug={item.id}
   backHref="/articles"
-  backLabel="все статьи"
   section="Статья"
   headings={headings}
-  minutes={Math.max(1, Math.round((item.body ?? '').trim().split(/\s+/).filter(Boolean).length / 160))}
+  minutes={readingTime(item.body ?? '')}
   pubDate={item.data.pubDate}
   updated={item.data.updated}
   cover={item.data.cover}
@@ -35,17 +35,19 @@ const { Content, headings } = await render(item);
   <Content />
 
   {(prev || next) && (
-    <nav class="mt-14 grid gap-4 border-t border-line pt-8 sm:grid-cols-2" aria-label="Соседние статьи">
+    <nav class="mt-12 grid gap-3 border-t border-line pt-6 font-mono text-[11px] sm:grid-cols-2" aria-label="Соседние статьи">
       {prev ? (
         <a
           href={`/articles/${prev.id}`}
-          class="group rounded-xl border border-line bg-surface p-4 transition-colors hover:border-accent/60"
+          class="group rounded-[6px] border border-line bg-surface p-3 transition-colors hover:border-accent/70"
         >
-          <span class="flex items-center gap-1.5 font-mono text-[11px] text-muted">
-            <Icon name="arrow-left" size={13} />
+          <span class="flex items-center gap-1.5 text-muted">
+            <Icon name="arrow-left" size={12} />
             предыдущая
           </span>
-          <span class="mt-2 block font-medium transition-colors group-hover:text-accent">{prev.data.title}</span>
+          <span class="mt-1.5 block text-sm leading-snug text-text transition-colors group-hover:text-accent">
+            {prev.data.title}
+          </span>
         </a>
       ) : (
         <span aria-hidden="true"></span>
@@ -53,13 +55,15 @@ const { Content, headings } = await render(item);
       {next && (
         <a
           href={`/articles/${next.id}`}
-          class="group rounded-xl border border-line bg-surface p-4 text-right transition-colors hover:border-accent/60 sm:col-start-2"
+          class="group rounded-[6px] border border-line bg-surface p-3 text-right transition-colors hover:border-accent/70 sm:col-start-2"
         >
-          <span class="flex items-center justify-end gap-1.5 font-mono text-[11px] text-muted">
+          <span class="flex items-center justify-end gap-1.5 text-muted">
             следующая
-            <Icon name="arrow-right" size={13} />
+            <Icon name="arrow-right" size={12} />
           </span>
-          <span class="mt-2 block font-medium transition-colors group-hover:text-accent">{next.data.title}</span>
+          <span class="mt-1.5 block text-sm leading-snug text-text transition-colors group-hover:text-accent">
+            {next.data.title}
+          </span>
         </a>
       )}
     </nav>

@@ -11,115 +11,174 @@ const allProjects = await getCollection('projects', ({ data }) => !data.draft);
 const allArticles = (await getCollection('articles', ({ data }) => !data.draft)).sort(byDateDesc);
 
 const featured = allProjects.filter((p) => p.data.featured).slice(0, 3);
-const latestArticles = allArticles.slice(0, 6);
+const latestArticles = allArticles.slice(0, 4);
 const stats = [
   `${allProjects.length} ${plural(allProjects.length, ['проект', 'проекта', 'проектов'])}`,
   `${allArticles.length} ${plural(allArticles.length, ['статья', 'статьи', 'статей'])}`,
 ];
 ---
 <BaseLayout title={SITE.title}>
-  <!-- Hero -->
-  <section class="relative overflow-hidden border-b border-line/70">
-    <div class="bg-grid absolute inset-0" aria-hidden="true"></div>
-    <div class="glow" aria-hidden="true"></div>
-    <div
-      class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:py-24"
-    >
-      <div class="min-w-0">
-        <p class="eyebrow hero-in">{SITE.name} · личный сайт</p>
-        <h1
-          class="hero-in mt-4 max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
-          style="animation-delay:.08s"
-        >
-          Проекты
-          <br />
-          и <span class="bg-gradient-to-r from-accent to-accent-strong bg-clip-text text-transparent">статьи</span>
-        </h1>
-        <p class="hero-in mt-5 max-w-xl text-lg leading-relaxed text-muted" style="animation-delay:.16s">
-          Linux, отечественный софт и настройка системы — без воды и пересказа документации.
-          Всё содержимое сайта — обычные <code class="font-mono text-[0.9em] text-accent">.md</code> файлы.
+  <!-- ── Hero: три плана, параллакс от указателя ─────────────────── -->
+  <section class="hero-stage" id="hero">
+    <!-- дальний план -->
+    <div class="hero-layer hero-far" aria-hidden="true">
+      <div class="bg-grid absolute inset-0"></div>
+      <div class="glow"></div>
+      <div class="absolute inset-x-0 top-0 h-px bg-line"></div>
+    </div>
+
+    <!-- средний план: призрачный путь к контенту -->
+    <div class="hero-layer hero-mid" aria-hidden="true">
+      <div class="absolute inset-x-0 top-[18%] select-none whitespace-nowrap text-center font-mono text-[18vw] leading-none font-bold text-text/[0.028] sm:text-[13vw]">
+        src/content
+      </div>
+      <div class="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-line-soft lg:block"></div>
+    </div>
+
+    <!-- текст -->
+    <div class="relative z-[3] mx-auto flex min-h-[min(88svh,760px)] max-w-6xl items-center px-4 py-20 sm:px-6">
+      <div class="hero-copy min-w-0">
+        <p class="hero-in label">
+          <span class="text-accent">~/</span>denvisss.site
         </p>
-        <div class="hero-in mt-8 flex flex-wrap gap-3" style="animation-delay:.24s">
+
+        <h1
+          class="hero-in mt-4 font-mono text-[clamp(2.4rem,7vw,5.2rem)] leading-[0.95] font-bold tracking-[-0.03em]"
+          style="animation-delay:.06s"
+        >
+          проекты
+          <br />
+          <span class="text-muted">и</span> <span class="text-accent">статьи</span>
+        </h1>
+
+        <p
+          class="hero-in mt-6 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base"
+          style="animation-delay:.12s"
+        >
+          Всё содержимое — обычные <code class="rounded-[3px] border border-line-soft bg-elev px-1 py-0.5 font-mono text-[0.9em] text-accent">.md</code>
+          файлы. Положил файл в папку — он стал страницей: с оглавлением, таблицами,
+          подсветкой кода и офлайн-доступом.
+        </p>
+
+        <div class="hero-in mt-8 flex flex-wrap gap-2.5" style="animation-delay:.18s">
           <a href="/articles" class="btn-primary">
             Читать статьи
-            <Icon name="arrow-right" size={16} />
+            <Icon name="arrow-right" size={14} />
           </a>
           <a href="/projects" class="btn-ghost">Смотреть проекты</a>
         </div>
-        <p class="hero-in mt-10 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted" style="animation-delay:.32s">
-          {stats.map((s) => <span>{s}</span>)}
-        </p>
-      </div>
 
-      <div class="hero-in hidden min-w-0 lg:block" style="animation-delay:.3s">
-        <div class="rounded-2xl border border-line bg-surface shadow-[0_20px_60px_var(--glow)]">
-          <div class="flex items-center gap-1.5 border-b border-line px-4 py-3">
-            <span class="size-2.5 rounded-full bg-line"></span>
-            <span class="size-2.5 rounded-full bg-line"></span>
-            <span class="size-2.5 rounded-full bg-accent"></span>
-            <span class="ml-3 font-mono text-xs text-muted">~/denvisss.site</span>
+        <dl class="hero-in mt-10 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] text-muted" style="animation-delay:.24s">
+          {stats.map((s) => <dd>{s}</dd>)}
+          <dd>content: markdown</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- передний план: перекрывает низ заголовка, даёт 2.5D -->
+    <div class="hero-near hero-layer" aria-hidden="true">
+      <div class="hero-near-edge"></div>
+      <div class="hero-near-bars"></div>
+    </div>
+  </section>
+
+  <!-- ── Дерево контента + свежие статьи ─────────────────────────── -->
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
+    <div class="grid gap-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-14">
+      <!-- дерево -->
+      <aside class="reveal">
+        <p class="label">Дерево контента</p>
+        <div class="tree mt-4">
+          <p class="text-text">src/content/</p>
+          <div class="tree-branch">
+            <p class="tree-item">
+              <span class="name">articles/</span>
+              <span class="ml-auto">{allArticles.length}</span>
+            </p>
+            <div class="tree-branch">
+              {allArticles.slice(0, 5).map((a) => (
+                <a href={`/articles/${a.id}`} class="tree-item">
+                  <span class="name truncate">{a.id}.md</span>
+                </a>
+              ))}
+              {allArticles.length > 5 && (
+                <a href="/articles" class="tree-item text-accent">
+                  <span>… ещё {allArticles.length - 5}</span>
+                </a>
+              )}
+            </div>
+
+            <p class="tree-item">
+              <span class="name">projects/</span>
+              <span class="ml-auto">{allProjects.length}</span>
+            </p>
+            <div class="tree-branch">
+              {allProjects.map((p) => (
+                <a href={`/projects/${p.id}`} class="tree-item">
+                  <span class="name truncate">{p.id}.md</span>
+                </a>
+              ))}
+            </div>
           </div>
-          <div class="space-y-2.5 p-5 font-mono text-[13px] leading-relaxed">
-            <p><span class="text-accent">$</span> npm run dev</p>
-            <p class="text-muted">➜ Local: http://localhost:4321/ <span class="text-accent">✓ 312 ms</span></p>
-            <p><span class="text-accent">$</span> cp статья.md src/content/articles/</p>
-            <p><span class="text-accent">$</span> npm run build</p>
-            <p class="text-muted">✓ сборка завершена <span class="text-accent">✓</span></p>
-            <p class="text-muted">✓ pagefind: проиндексировано <span class="text-accent">✓</span></p>
-            <p><span class="text-accent">$</span> <span class="animate-pulse text-accent">▊</span></p>
+        </div>
+
+        <p class="mt-6 border-t border-line-soft pt-4 font-mono text-[11px] leading-relaxed text-muted">
+          Один файл — одна страница.<br />
+          Нет базы данных, нет админки.
+        </p>
+      </aside>
+
+      <!-- свежие статьи -->
+      <div class="reveal min-w-0">
+        <div class="flex items-end justify-between gap-4 border-b border-line pb-3">
+          <div>
+            <p class="label">Свежее</p>
+            <h2 class="mt-1 font-mono text-xl font-semibold tracking-tight">articles/</h2>
           </div>
+          <a
+            href="/articles"
+            class="group inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-muted transition-colors hover:text-accent"
+          >
+            все {allArticles.length}
+            <Icon name="arrow-right" size={13} class="transition-transform group-hover:translate-x-0.5" />
+          </a>
+        </div>
+
+        <div class="mt-2 divide-y divide-line-soft">
+          {latestArticles.map((a) => (
+            <ContentCard
+              href={`/articles/${a.id}`}
+              eyebrow={a.data.kicker ?? 'статья'}
+              title={a.data.title}
+              description={a.data.description}
+              meta={[formatDate(a.data.pubDate), `${readingTime(a.body ?? '')} мин`]}
+              tags={a.data.tags.slice(0, 2)}
+            />
+          ))}
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Latest articles -->
-  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
-    <div class="mb-8 flex items-end justify-between gap-4">
-      <div>
-        <p class="eyebrow">Свежее</p>
-        <h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Статьи</h2>
-      </div>
-      <a
-        href="/articles"
-        class="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent"
-      >
-        Все {allArticles.length}
-        <Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-0.5" />
-      </a>
-    </div>
-    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {latestArticles.map((a) => (
-        <ContentCard
-          href={`/articles/${a.id}`}
-          eyebrow={a.data.kicker ?? 'статья'}
-          title={a.data.title}
-          description={a.data.description}
-          meta={[formatDate(a.data.pubDate), `${readingTime(a.body ?? '')} мин`]}
-          cover={a.data.cover}
-        />
-      ))}
-    </div>
-  </section>
-
-  <!-- Featured projects -->
+  <!-- ── Избранные проекты ───────────────────────────────────────── -->
   {featured.length > 0 && (
-    <section class="border-t border-line/70 bg-surface/40">
+    <section class="border-t border-line/70 bg-elev/40">
       <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
-        <div class="mb-8 flex items-end justify-between gap-4">
+        <div class="mb-6 flex items-end justify-between gap-4 border-b border-line pb-3">
           <div>
-            <p class="eyebrow">Избранное</p>
-            <h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Проекты</h2>
+            <p class="label">Избранное</p>
+            <h2 class="mt-1 font-mono text-xl font-semibold tracking-tight">projects/</h2>
           </div>
           <a
             href="/projects"
-            class="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent"
+            class="group inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-muted transition-colors hover:text-accent"
           >
-            Все {allProjects.length}
-            <Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-0.5" />
+            все {allProjects.length}
+            <Icon name="arrow-right" size={13} class="transition-transform group-hover:translate-x-0.5" />
           </a>
         </div>
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((p) => (
             <ProjectCard
               href={`/projects/${p.id}`}
@@ -141,3 +200,50 @@ const stats = [
     </section>
   )}
 </BaseLayout>
+
+<script>
+  // параллакс от указателя: три плана с разной амплитудой
+  const stage = document.getElementById('hero');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (stage && !reduce.matches) {
+    let raf = 0;
+    let tx = 0;
+    let ty = 0;
+    let cx = 0;
+    let cy = 0;
+
+    const apply = () => {
+      cx += (tx - cx) * 0.12;
+      cy += (ty - cy) * 0.12;
+      stage.style.setProperty('--px', cx.toFixed(3));
+      stage.style.setProperty('--py', cy.toFixed(3));
+      if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) {
+        raf = requestAnimationFrame(apply);
+      } else {
+        raf = 0;
+      }
+    };
+
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(apply);
+    };
+
+    stage.addEventListener(
+      'pointermove',
+      (e) => {
+        const r = stage.getBoundingClientRect();
+        tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        kick();
+      },
+      { passive: true },
+    );
+
+    stage.addEventListener('pointerleave', () => {
+      tx = 0;
+      ty = 0;
+      kick();
+    });
+  }
+</script>

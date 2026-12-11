@@ -31,65 +31,55 @@ const {
   version,
   platform,
   stack = [],
-  repo,
 } = Astro.props;
 
+const slug = href.split('/').filter(Boolean).pop() ?? '';
 const statusDot = { active: 'bg-emerald-500', done: 'bg-accent', idea: 'bg-amber-500' }[status] ?? 'bg-muted';
 ---
-<a href={href} class="card reveal group flex flex-col overflow-hidden">
-  <div class="relative aspect-[16/9] overflow-hidden border-b border-line bg-elev">
-    {cover ? (
+<a href={href} class="group flex flex-col overflow-hidden rounded-[6px] border border-line bg-surface transition-colors hover:border-accent/70">
+  <div class="flex items-center gap-2 border-b border-line-soft bg-elev px-3 py-1.5 font-mono text-[11px] text-muted">
+    <span class="truncate">
+      projects/<span class="text-text group-hover:text-accent">{slug}</span>/
+    </span>
+    <span class="ml-auto shrink-0">{version ? `v${version}` : String(year)}</span>
+  </div>
+
+  {cover && (
+    <div class="aspect-[16/9] overflow-hidden border-b border-line-soft bg-elev">
       <img
         src={cover}
         alt=""
         loading="lazy"
         decoding="async"
-        class="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+        class="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
       />
-    ) : (
-      <div class="grid size-full place-items-center text-muted">нет обложки</div>
-    )}
-    <span
-      class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/55 to-transparent"
-      aria-hidden="true"
-    ></span>
-    {icon && (
-      <span class="absolute left-4 top-4 grid size-11 place-items-center rounded-xl border border-white/15 bg-black/45 p-1.5 backdrop-blur-md">
-        <img src={icon} alt="" class="size-full object-contain" loading="lazy" decoding="async" />
-      </span>
-    )}
-    <span class="absolute bottom-3 left-4 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[11px] font-medium text-white/90 backdrop-blur-md">
-      <span class={`size-1.5 rounded-full ${statusDot}`}></span>
-      {STATUS_LABEL[status]}
-    </span>
-    {version && (
-      <span class="absolute bottom-3 right-4 rounded-full bg-white/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-md">
-        v{version}
-      </span>
-    )}
-  </div>
+    </div>
+  )}
 
-  <div class="flex flex-1 flex-col p-5">
-    <div class="flex items-center gap-2 font-mono text-[11px] text-muted">
-      <span>{year}</span>
-      {platform && <><span aria-hidden="true">·</span><span>{platform}</span></>}
+  <div class="flex flex-1 flex-col p-4">
+    <div class="flex items-center gap-2">
+      {icon && <img src={icon} alt="" class="size-5 shrink-0 object-contain" loading="lazy" decoding="async" />}
+      <h3 class="truncate text-base font-semibold tracking-tight transition-colors group-hover:text-accent">
+        {title}
+      </h3>
+      <span class="ml-auto inline-flex shrink-0 items-center gap-1 font-mono text-[10px] text-muted">
+        <span class={`size-1.5 rounded-full ${statusDot}`}></span>
+        {STATUS_LABEL[status]}
+      </span>
     </div>
 
-    <h3 class="mt-2 text-lg font-semibold tracking-tight transition-colors group-hover:text-accent">
-      {title}
-    </h3>
-    <p class="mt-1 text-sm font-medium" style={`color:${accent}`}>{tagline}</p>
+    <p class="mt-1.5 font-mono text-[11px] leading-relaxed" style={`color:${accent}`}>{tagline}</p>
     <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{description}</p>
 
-    {stack.length > 0 && (
-      <div class="mt-4 flex flex-wrap gap-1.5">
-        {stack.slice(0, 4).map((s) => <span class="chip">{s}</span>)}
-      </div>
-    )}
-
-    <span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-muted transition-colors group-hover:text-accent">
-      Подробнее
-      <Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-0.5" />
-    </span>
+    <div class="mt-auto flex items-center justify-between gap-3 pt-4">
+      <span class="flex flex-wrap gap-1">
+        {stack.slice(0, 3).map((s) => <span class="chip">{s}</span>)}
+      </span>
+      <Icon
+        name="arrow-right"
+        size={14}
+        class="shrink-0 text-muted transition-all group-hover:translate-x-0.5 group-hover:text-accent"
+      />
+    </div>
   </div>
 </a>

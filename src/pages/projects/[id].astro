@@ -17,41 +17,36 @@ const statusDot = { active: 'bg-emerald-500', done: 'bg-accent', idea: 'bg-amber
 const accent = d.accent ?? 'var(--accent)';
 
 const primaryLink = d.links.find((l) => l.label.toLowerCase().includes('скачать')) ?? d.links[0];
-// не дублируем в «Ссылках» то, что уже есть кнопками в шапке
 const otherLinks = d.links.filter(
   (l) => l !== primaryLink && l.href !== d.repo && l.href !== d.link,
 );
+
 const meta = [
-  d.version && { label: 'Версия', value: `v${d.version}` },
-  d.license && { label: 'Лицензия', value: d.license },
-  d.platform && { label: 'Платформа', value: d.platform },
-  { label: 'Год', value: String(d.year) },
-  { label: 'Статус', value: STATUS_LABEL[d.status] },
+  d.version && { label: 'version', value: `v${d.version}` },
+  d.license && { label: 'license', value: d.license },
+  d.platform && { label: 'platform', value: d.platform },
+  { label: 'year', value: String(d.year) },
+  { label: 'status', value: STATUS_LABEL[d.status] },
 ].filter(Boolean) as { label: string; value: string }[];
 ---
 <BaseLayout title={`${d.title} — Проекты`} description={d.description}>
-  <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:py-14">
-    <a
-      href="/projects"
-      class="inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-accent"
-    >
-      <Icon name="arrow-left" size={14} />
-      все проекты
-    </a>
+  <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:py-12">
+    <nav class="flex items-center gap-1.5 font-mono text-[11px] text-muted" aria-label="Хлебные крошки">
+      <a href="/projects" class="transition-colors hover:text-accent">projects/</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-text">{item.id}/</span>
+    </nav>
 
     <!-- Шапка -->
     <header class="mt-6">
       <div class="flex flex-wrap items-start gap-4">
         {d.icon && (
-          <span
-            class="grid size-16 shrink-0 place-items-center rounded-2xl border border-line bg-surface p-2.5"
-            style={`box-shadow:0 8px 30px -12px ${accent}`}
-          >
+          <span class="grid size-14 shrink-0 place-items-center rounded-[6px] border border-line bg-surface p-2">
             <img src={d.icon} alt="" class="size-full object-contain" />
           </span>
         )}
         <div class="min-w-0 flex-1">
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-muted">
+          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-muted">
             <span class="inline-flex items-center gap-1.5">
               <span class={`size-1.5 rounded-full ${statusDot}`}></span>
               {STATUS_LABEL[d.status]}
@@ -59,33 +54,35 @@ const meta = [
             <span aria-hidden="true">·</span>
             <span>{d.year}</span>
             {d.platform && <><span aria-hidden="true">·</span><span>{d.platform}</span></>}
+            {d.version && <><span aria-hidden="true">·</span><span class="text-accent">v{d.version}</span></>}
           </div>
-          <h1 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{d.title}</h1>
-          <p class="mt-2 text-lg font-medium" style={`color:${accent}`}>{d.tagline}</p>
+          <h1 class="mt-2 text-[clamp(1.75rem,4vw,2.6rem)] leading-[1.1] font-bold tracking-tight">
+            {d.title}
+          </h1>
+          <p class="mt-2 font-mono text-sm" style={`color:${accent}`}>{d.tagline}</p>
         </div>
       </div>
 
-      <p class="mt-5 max-w-3xl leading-relaxed text-muted">{d.description}</p>
+      <p class="mt-5 max-w-3xl text-[15px] leading-relaxed text-muted">{d.description}</p>
 
       {d.tags.length > 0 && (
-        <div class="mt-4 flex flex-wrap gap-2">
+        <div class="mt-4 flex flex-wrap gap-1.5">
           {d.tags.map((t) => <span class="chip">#{t}</span>)}
         </div>
       )}
 
-      <!-- Кнопки -->
       {(primaryLink || d.repo) && (
-        <div class="mt-7 flex flex-wrap gap-3">
+        <div class="mt-6 flex flex-wrap gap-2.5">
           {primaryLink && (
             <a href={primaryLink.href} target="_blank" rel="noopener" class="btn-primary">
-              <Icon name="download" size={15} />
+              <Icon name="download" size={14} />
               {primaryLink.label}
             </a>
           )}
           {d.repo && (
             <a href={d.repo} target="_blank" rel="noopener" class="btn-ghost">
-              Исходники на GitHub
-              <Icon name="external" size={15} />
+              Исходники
+              <Icon name="external" size={13} />
             </a>
           )}
         </div>
@@ -94,55 +91,59 @@ const meta = [
 
     <!-- Обложка -->
     {d.cover && (
-      <figure class="mt-10">
+      <figure class="mt-8 overflow-hidden rounded-[6px] border border-line">
+        <div class="flex items-center gap-2 border-b border-line-soft bg-elev px-3 py-1.5 font-mono text-[11px] text-muted">
+          <span>{item.id}/cover.webp</span>
+          <span class="ml-auto">16:9</span>
+        </div>
         <img
           src={d.cover}
           alt={`${d.title} — интерфейс`}
           loading="eager"
           decoding="async"
-          class="aspect-[16/9] w-full rounded-2xl border border-line bg-surface object-cover object-top"
+          class="aspect-[16/9] w-full bg-surface object-cover object-top"
         />
       </figure>
     )}
 
     <!-- Метрики -->
     {d.metrics.length > 0 && (
-      <dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <dl class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {d.metrics.map((m) => (
-          <div class="rounded-2xl border border-line bg-surface px-4 py-4 text-center">
-            <dt class="sr-only">{m.label}</dt>
+          <div class="rounded-[6px] border border-line bg-surface px-3 py-3">
             <dd>
-              <span class="block text-2xl font-bold tracking-tight" style={`color:${accent}`}>{m.value}</span>
-              <span class="mt-1 block font-mono text-[11px] leading-tight text-muted">{m.label}</span>
+              <span class="block font-mono text-xl font-bold tracking-tight" style={`color:${accent}`}>{m.value}</span>
+              <span class="mt-0.5 block font-mono text-[10px] leading-tight text-muted">{m.label}</span>
             </dd>
+            <dt class="sr-only">{m.label}</dt>
           </div>
         ))}
       </dl>
     )}
 
     <!-- Характеристики -->
-    <div class="mt-10 grid gap-3 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-2 lg:grid-cols-3">
+    <dl class="mt-4 grid gap-x-6 gap-y-1.5 rounded-[6px] border border-line bg-surface px-4 py-3 font-mono text-[11px] sm:grid-cols-2">
       {meta.map((m) => (
-        <div class="flex items-baseline justify-between gap-3 border-b border-line/60 pb-2 last:border-0 sm:border-0 sm:pb-0">
-          <span class="font-mono text-[11px] uppercase tracking-wider text-muted">{m.label}</span>
-          <span class="text-sm font-medium">{m.value}</span>
+        <div class="flex gap-2">
+          <dt class="w-20 shrink-0 text-muted">{m.label}:</dt>
+          <dd class="text-text">{m.value}</dd>
         </div>
       ))}
-    </div>
+    </dl>
 
     <!-- Описание -->
-    <div class="prose mt-12 max-w-none prose-headings:tracking-tight prose-p:leading-relaxed">
+    <div class="prose mt-10 max-w-none">
       <Content />
     </div>
 
     <!-- Возможности -->
     {d.features.length > 0 && (
-      <section class="mt-14">
-        <h2 class="text-2xl font-semibold tracking-tight">Возможности</h2>
-        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      <section class="mt-12">
+        <h2 class="border-b border-line pb-2 font-mono text-xl font-semibold tracking-tight">Возможности</h2>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
           {d.features.map((group) => (
-            <div class="rounded-2xl border border-line bg-surface p-5">
-              <h3 class="flex items-center gap-2 text-sm font-semibold">
+            <div class="rounded-[6px] border border-line bg-surface p-4">
+              <h3 class="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider">
                 {group.icon && <span aria-hidden="true">{group.icon}</span>}
                 {group.title}
               </h3>
@@ -162,11 +163,11 @@ const meta = [
 
     <!-- Скриншоты -->
     {d.screenshots.length > 0 && (
-      <section class="mt-14">
-        <h2 class="text-2xl font-semibold tracking-tight">Скриншоты</h2>
-        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      <section class="mt-12">
+        <h2 class="border-b border-line pb-2 font-mono text-xl font-semibold tracking-tight">Скриншоты</h2>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
           {d.screenshots.map((s) => (
-            <figure class="overflow-hidden rounded-2xl border border-line bg-surface">
+            <figure class="overflow-hidden rounded-[6px] border border-line bg-surface">
               <a href={s.src} target="_blank" rel="noopener" class="block">
                 <img
                   src={s.src}
@@ -177,7 +178,7 @@ const meta = [
                 />
               </a>
               {s.caption && (
-                <figcaption class="border-t border-line px-4 py-2.5 font-mono text-[11px] text-muted">
+                <figcaption class="border-t border-line-soft px-3 py-2 font-mono text-[10px] text-muted">
                   {s.caption}
                 </figcaption>
               )}
@@ -189,11 +190,11 @@ const meta = [
 
     <!-- Технологии -->
     {d.stack.length > 0 && (
-      <section class="mt-14">
-        <h2 class="text-2xl font-semibold tracking-tight">Технологии</h2>
-        <div class="mt-4 flex flex-wrap gap-2">
+      <section class="mt-12">
+        <h2 class="border-b border-line pb-2 font-mono text-xl font-semibold tracking-tight">Стек</h2>
+        <div class="mt-4 flex flex-wrap gap-1.5">
           {d.stack.map((s) => (
-            <span class="rounded-lg border border-line bg-elev px-3 py-1.5 font-mono text-xs text-text">{s}</span>
+            <span class="rounded-[4px] border border-line bg-elev px-2 py-1 font-mono text-[11px] text-text">{s}</span>
           ))}
         </div>
       </section>
@@ -201,8 +202,8 @@ const meta = [
 
     <!-- Ссылки -->
     {otherLinks.length > 0 && (
-      <section class="mt-14">
-        <h2 class="text-2xl font-semibold tracking-tight">Ссылки</h2>
+      <section class="mt-12">
+        <h2 class="border-b border-line pb-2 font-mono text-xl font-semibold tracking-tight">Ссылки</h2>
         <ul class="mt-4 space-y-2">
           {otherLinks.map((l) => (
             <li>
@@ -210,18 +211,25 @@ const meta = [
                 href={l.href}
                 target="_blank"
                 rel="noopener"
-                class="group flex items-center justify-between gap-4 rounded-xl border border-line bg-surface px-4 py-3 transition-colors hover:border-accent/60"
+                class="group flex items-center justify-between gap-4 rounded-[6px] border border-line bg-surface px-4 py-2.5 transition-colors hover:border-accent/70"
               >
                 <span class="min-w-0">
-                  <span class="block text-sm font-medium transition-colors group-hover:text-accent">{l.label}</span>
-                  {l.note && <span class="mt-0.5 block text-xs text-muted">{l.note}</span>}
+                  <span class="block font-mono text-xs transition-colors group-hover:text-accent">{l.label}</span>
+                  {l.note && <span class="mt-0.5 block text-[11px] text-muted">{l.note}</span>}
                 </span>
-                <Icon name="external" size={15} class="shrink-0 text-muted group-hover:text-accent" />
+                <Icon name="external" size={13} class="shrink-0 text-muted group-hover:text-accent" />
               </a>
             </li>
           ))}
         </ul>
       </section>
     )}
+
+    <div class="mt-12 border-t border-line pt-6">
+      <a href="/projects" class="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted transition-colors hover:text-accent">
+        <Icon name="arrow-left" size={13} />
+        projects/
+      </a>
+    </div>
   </div>
 </BaseLayout>
